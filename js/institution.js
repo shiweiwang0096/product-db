@@ -6,6 +6,17 @@
   var current = null;
   var charts = [];
 
+  /* 列排序配置：text=中文文本排序，num=数值排序；默认按最新规模降序 */
+  var SORT_COLS = {
+    name: "text",
+    prod_count: "num",
+    scale_latest: "num",
+    scale_begin: "num",
+    scale_chg: "num",
+    avg_yield: "num",
+  };
+  var sortState = { key: "scale_latest", dir: "desc" };
+
   var els = {
     mgr: document.getElementById("f-mgr"),
     reset: document.getElementById("btn-reset"),
@@ -27,6 +38,14 @@
 
   /* 月份升序比较（格式如 2608 / 2026-08，字符串比较即可） */
   function monthAsc(a, b) { return a.month < b.month ? -1 : a.month > b.month ? 1 : 0; }
+
+  /* 机构列表列比较：text 走中文本地化排序，num 走数值排序（空值按 0 处理） */
+  function compareInst(a, b, key) {
+    if (SORT_COLS[key] === "text") {
+      return (a.name || "").localeCompare(b.name || "", "zh-CN");
+    }
+    return (Number(a[key]) || 0) - (Number(b[key]) || 0);
+  }
 
   /* 填充月份选择控件（切换机构时重建） */
   function fillMonthControls() {
@@ -66,8 +85,10 @@
   /* ---------- 机构总览表 ---------- */
   function renderOverview() {
     var sorted = insts.slice().sort(function (a, b) {
-      return (b.scale_latest || 0) - (a.scale_latest || 0);
+      var c = compareInst(a, b, sortState.key);
+      return sortState.dir === "asc" ? c : -c;
     });
+    updateSortArrows();
     var html = "";
     sorted.forEach(function (x, i) {
       html += "<tr>"
@@ -85,6 +106,37 @@
 
     document.querySelectorAll(".inst-link").forEach(function (a) {
       a.addEventListener("click", function () { showDetail(a.getAttribute("data-name")); });
+    });
+  }
+
+  /* 刷新表头排序箭头与高亮：当前排序列显示 ▲升序 / ▼降序 */
+  function updateSortArrows() {
+    document.querySelectorAll("#overview th[data-key]").forEach(function (th) {
+      var arrow = th.querySelector(".arrow");
+      if (!arrow) return;
+      if (th.getAttribute("data-key") === sortState.key) {
+        arrow.textContent = sortState.dir === "asc" ? "▲" : "▼";
+        th.classList.add("active");
+      } else {
+        arrow.textContent = "";
+        th.classList.remove("active");
+      }
+    });
+  }
+
+  /* 点击表头切换排序：同列翻转升降序；换列时数值默认降序、名称默认升序 */
+  function bindSortHeaders() {
+    document.querySelectorAll("#overview th[data-key]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var key = th.getAttribute("data-key");
+        if (sortState.key === key) {
+          sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
+        } else {
+          sortState.key = key;
+          sortState.dir = SORT_COLS[key] === "text" ? "asc" : "desc";
+        }
+        renderOverview();
+      });
     });
   }
 
@@ -240,6 +292,7 @@
   }
 
   /* ---------- 事件 ---------- */
+  bindSortHeaders();
   els.mgr.addEventListener("change", function () {
     if (els.mgr.value) showDetail(els.mgr.value);
   });

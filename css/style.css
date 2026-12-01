@@ -176,7 +176,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
   font-weight: 600;
 }
 .tbl th:hover { color: var(--accent); }
+.tbl th.nosort { cursor: default; }
+.tbl th.nosort:hover { color: var(--text2); }
+.tbl th.active { color: var(--accent); }
 .tbl th .arrow { font-size: 10px; margin-left: 3px; }
+.tbl th.active .arrow { color: var(--accent); }
 .tbl td {
   padding: 9px 10px;
   border-bottom: 1px solid #f0efea;
