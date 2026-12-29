@@ -8496,40 +8496,5 @@
     "scale": 18.5
    }
   ]
- },
- {
-  "name": "nan",
-  "prod_count": 6561,
-  "scale_latest": null,
-  "scale_begin": null,
-  "scale_chg": null,
-  "avg_yield": null,
-  "months": [],
-  "weighted": {},
-  "star_scale": [],
-  "star_perf": [],
-  "key_chg": [],
-  "top_scale": [
-   {
-    "name": "nan",
-    "scale": 0.0
-   },
-   {
-    "name": "nan",
-    "scale": 0.0
-   },
-   {
-    "name": "nan",
-    "scale": 0.0
-   },
-   {
-    "name": "nan",
-    "scale": 0.0
-   },
-   {
-    "name": "nan",
-    "scale": 0.0
-   }
-  ]
  }
 ]
