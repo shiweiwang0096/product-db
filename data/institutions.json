@@ -5862,24 +5862,24 @@
     ]
    },
    {
-    "name": "建信保险资管安鑫债券多策略3号集合资产管理计划",
-    "type": "固定收益类",
-    "cat": "固定收益类",
-    "scale": 1.43,
-    "scale_chg": -0.02000000000000002,
-    "yield_ytd": -1.08,
-    "reasons": [
-     null,
-     "业绩明显走弱"
-    ]
-   },
-   {
     "name": "建信资管浦江安鑫绿色双碳资产管理产品",
     "type": "固定收益类",
     "cat": "固定收益类",
     "scale": 0.5,
     "scale_chg": -0.02000000000000002,
     "yield_ytd": -2.61,
+    "reasons": [
+     null,
+     "业绩明显走弱"
+    ]
+   },
+   {
+    "name": "建信保险资管安鑫债券多策略3号集合资产管理计划",
+    "type": "固定收益类",
+    "cat": "固定收益类",
+    "scale": 1.43,
+    "scale_chg": -0.02000000000000002,
+    "yield_ytd": -1.08,
     "reasons": [
      null,
      "业绩明显走弱"
@@ -8499,11 +8499,11 @@
  },
  {
   "name": "nan",
-  "prod_count": 13,
-  "scale_latest": 32.0,
+  "prod_count": 6561,
+  "scale_latest": null,
   "scale_begin": null,
   "scale_chg": null,
-  "avg_yield": 7.3869,
+  "avg_yield": null,
   "months": [],
   "weighted": {},
   "star_scale": [],
@@ -8511,24 +8511,24 @@
   "key_chg": [],
   "top_scale": [
    {
-    "name": "20230906",
-    "scale": 9.0
+    "name": "nan",
+    "scale": 0.0
    },
    {
-    "name": "20200814",
-    "scale": 8.0
+    "name": "nan",
+    "scale": 0.0
    },
    {
-    "name": "20180327",
-    "scale": 7.0
+    "name": "nan",
+    "scale": 0.0
    },
    {
-    "name": "20220614",
-    "scale": 3.0
+    "name": "nan",
+    "scale": 0.0
    },
    {
-    "name": "20200702",
-    "scale": 3.0
+    "name": "nan",
+    "scale": 0.0
    }
   ]
  }
